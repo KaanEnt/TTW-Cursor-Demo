@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A single-page expense dashboard with airy editorial styling, high-contrast charts, and sample monthly spending insights."
+    />
+    <title>Ledgerly | Expense Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231f1a14'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23fffaf0'%3EL%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to dashboard</a>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="balance-orbit" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Ledgerly dashboard home">
+        <span class="brand-mark">L</span>
+        <span>Ledgerly</span>
+      </a>
+      <nav class="nav-links" aria-label="Dashboard navigation">
+        <a href="#overview">Overview</a>
+        <a href="#charts">Charts</a>
+        <a href="#budgets">Budgets</a>
+        <a href="#transactions">Ledger</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">May 2026 / Personal Spend / Sample Data</p>
+          <h1 id="hero-title">A brighter way to read your spending month.</h1>
+          <p class="hero-lede" id="monthly-insight">
+            See the shape of your month at a glance: what changed, what stayed fixed, and which categories deserve a
+            closer look.
+          </p>
+          <div class="hero-actions" aria-label="Primary dashboard actions">
+            <a class="button button-primary" href="#charts">Explore the month</a>
+            <a class="button button-ghost" href="#transactions">Scan the ledger</a>
+          </div>
+          <div class="month-tabs" aria-label="Available month views">
+            <button class="month-tab" type="button">Mar</button>
+            <button class="month-tab" type="button">Apr</button>
+            <button class="month-tab active" type="button" aria-pressed="true">May</button>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Current month spending summary">
+          <div class="panel-topline">
+            <span>month in view</span>
+            <span class="live-dot">sample data</span>
+          </div>
+          <div class="total-card">
+            <span class="total-label">Total spent</span>
+            <strong id="total-spent">$0</strong>
+            <span id="monthly-change">0% month over month</span>
+          </div>
+          <div class="metric-stack">
+            <div>
+              <span>Savings rate</span>
+              <strong id="savings-rate">0%</strong>
+            </div>
+            <div>
+              <span>Largest category</span>
+              <strong id="largest-category">Loading</strong>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="metric-grid" id="overview" aria-label="Key expense metrics">
+        <article class="metric-card">
+          <span class="metric-kicker">Budget used</span>
+          <strong id="budget-used">0%</strong>
+          <p id="budget-summary">Calculating monthly budget progress.</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-kicker">Recurring costs</span>
+          <strong id="recurring-total">$0</strong>
+          <p id="recurring-summary">The fixed commitments that shape the month before daily spending begins.</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-kicker">Daily average</span>
+          <strong id="daily-average">$0</strong>
+          <p>A simple read on the pace of everyday spending.</p>
+        </article>
+        <article class="metric-card accent-card">
+          <span class="metric-kicker">Fastest riser</span>
+          <strong id="fastest-riser">Loading</strong>
+          <p id="riser-summary">Comparing this month with the prior month.</p>
+        </article>
+      </section>
+
+      <section class="snapshot-strip" aria-label="Monthly snapshot details">
+        <article>
+          <span>Forecast</span>
+          <strong id="forecast-total">$0</strong>
+          <p>Projected month-end spend if the current daily pace continues.</p>
+        </article>
+        <article>
+          <span>Flex room</span>
+          <strong id="flex-room">$0</strong>
+          <p>Budget remaining after May spend and fixed costs.</p>
+        </article>
+        <article>
+          <span>Quiet win</span>
+          <strong id="quiet-win">Loading</strong>
+          <p>The category that improved most against last month.</p>
+        </article>
+      </section>
+
+      <section class="dashboard-grid" id="charts" aria-label="Expense charts and analysis">
+        <article class="panel chart-panel category-panel" aria-labelledby="category-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Allocation</p>
+              <h2 id="category-title">The monthly shape</h2>
+            </div>
+            <p id="category-summary">Category summary loading.</p>
+          </div>
+          <div class="donut-layout">
+            <div id="category-donut" class="donut-chart" role="img" aria-label="Expense category donut chart"></div>
+            <div id="category-legend" class="chart-legend" aria-label="Category chart legend"></div>
+          </div>
+        </article>
+
+        <article class="panel chart-panel trend-panel" aria-labelledby="trend-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Trendline</p>
+              <h2 id="trend-title">The six-month rhythm</h2>
+            </div>
+            <p id="trend-summary">Trend summary loading.</p>
+          </div>
+          <div id="monthly-trend" class="line-chart" role="img" aria-label="Monthly spending line chart"></div>
+        </article>
+
+        <article class="panel chart-panel" id="budgets" aria-labelledby="budget-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Budget Pressure</p>
+              <h2 id="budget-title">Budget pacing</h2>
+            </div>
+            <p>Each bar shows how close the category is to its planned monthly limit.</p>
+          </div>
+          <div id="budget-bars" class="budget-bars" aria-label="Category budget usage"></div>
+        </article>
+
+        <article class="panel chart-panel" aria-labelledby="payment-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Payment Mix</p>
+              <h2 id="payment-title">Payment sources</h2>
+            </div>
+            <p id="payment-summary">Payment summary loading.</p>
+          </div>
+          <div id="payment-bars" class="payment-bars" aria-label="Payment method split"></div>
+        </article>
+      </section>
+
+      <section class="insight-strip" aria-label="Dashboard insights">
+        <article>
+          <span>01</span>
+          <strong id="top-category-insight">Top category loading</strong>
+          <p>Category concentration shows where one small adjustment can change the whole month.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <strong id="merchant-insight">Merchant insight loading</strong>
+          <p>Merchant highlights turn scattered charges into a clearer story.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <strong id="budget-insight">Budget insight loading</strong>
+          <p>Readable status labels flag categories that need attention without relying on color alone.</p>
+        </article>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel" aria-labelledby="merchant-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Merchants</p>
+              <h2 id="merchant-title">Largest merchants</h2>
+            </div>
+            <p>The merchants taking the largest share of the month.</p>
+          </div>
+          <div id="merchant-list" class="merchant-list"></div>
+        </article>
+
+        <article class="panel" aria-labelledby="recurring-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Recurring</p>
+              <h2 id="recurring-title">Fixed commitments</h2>
+            </div>
+            <p id="fixed-cost-summary">Recurring charge summary loading.</p>
+          </div>
+          <div id="recurring-list" class="recurring-list"></div>
+        </article>
+      </section>
+
+      <section class="panel transactions-panel" id="transactions" aria-labelledby="transactions-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Ledger</p>
+            <h2 id="transactions-title">Recent transactions</h2>
+          </div>
+          <p>The latest posted expenses with category, method, and amount in one clean ledger.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Merchant</th>
+                <th scope="col">Category</th>
+                <th scope="col">Method</th>
+                <th scope="col">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="transaction-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Ledgerly / Airy sample expense dashboard / Built as one static website</p>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
